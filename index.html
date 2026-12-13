@@ -1,829 +1,1509 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>启程典 RiseDock — 你的桌面，从此只剩一个图标</title>
-  <meta name="description" content="启程典 RiseDock：按场景收纳软件与文件，一个场景一键开工。你的桌面，从此只剩一个图标。Windows 免费下载。" />
-  <meta property="og:title" content="启程典 RiseDock — 你的桌面，从此只剩一个图标" />
-  <meta property="og:description" content="一个场景，一键开工。场景收纳 · 一键启动 · 本地运行。" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://yottameta.github.io/RiseDock/banner.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+<meta charset="UTF-8" />
+  <meta name="viewpo
+rt" content="width=device-width, initial-scal
+e=1" />
+  <title>启程典 RiseDock — 你�
+�桌面，从此只剩一个图标</title>
+  
+<meta name="description" content="启程典 R
+iseDock：按场景收纳软件与文件，�
+�个场景一键开工。你的桌面，从�
+�只剩一个图标。Windows 免费下载。
+" />
+  <meta property="og:title" content="启
+程典 RiseDock — 你的桌面，从此只�
+��一个图标" />
+  <meta property="og:descr
+iption" content="一个场景，一键开工�
+��场景收纳 · 一键启动 · 本地运�
+�。" />
+  <meta property="og:type" content="
+website" />
+  <meta property="og:image" conte
+nt="https://yottameta.github.io/RiseDock/bann
+er.png" />
+  <link rel="preconnect" href="htt
+ps://fonts.googleapis.com" />
+  <link rel="pr
+econnect" href="https://fonts.gstatic.com" cr
+ossorigin />
+  <link href="https://fonts.goog
+leapis.com/css2?family=Instrument+Serif:ital@
+0;1&family=Noto+Sans+SC:wght@400;500;600;700&
+display=swap" rel="stylesheet" />
   <style>
-    :root {
+ 
+   :root {
       --ink: #071018;
-      --ink-2: #0d1a24;
-      --panel: rgba(18, 32, 44, 0.72);
-      --line: rgba(232, 220, 196, 0.14);
+      --ink-
+2: #0d1a24;
+      --panel: rgba(18, 32, 44, 0
+.72);
+      --line: rgba(232, 220, 196, 0.14)
+;
       --fog: #c5d0d8;
-      --fog-dim: #8a9aa8;
+      --fog-dim: #8a9
+aa8;
       --dawn: #e8a045;
-      --dawn-hot: #f0c078;
+      --dawn-hot:
+ #f0c078;
       --sea: #3d8a8a;
-      --paper: #f3ebe0;
+      --paper
+: #f3ebe0;
       --ok: #6ecf9b;
-      --font-display: "Instrument Serif", "Noto Serif SC", Georgia, serif;
-      --font-body: "Noto Sans SC", system-ui, sans-serif;
-      --download-cn1: "#download";
-      --download-github: "https://github.com/YottaMeta/RiseDock/releases";
+      --font-
+display: "Instrument Serif", "Noto Serif SC",
+ Georgia, serif;
+      --font-body: "Noto San
+s SC", system-ui, sans-serif;
+      --downloa
+d-cn1: "#download";
+      --download-github: 
+"https://github.com/YottaMeta/RiseDock/releas
+es";
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-
+sizing: border-box; margin: 0; padding: 0; }
+
     html { scroll-behavior: smooth; }
-    body {
+    bod
+y {
       font-family: var(--font-body);
-      color: var(--paper);
-      background: var(--ink);
+    
+  color: var(--paper);
+      background: var(
+--ink);
       line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      overflo
+w-x: hidden;
+      -webkit-font-smoothing: an
+tialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    a { color: inherit; text
+-decoration: none; }
+    img { max-width: 100
+%; display: block; }
 
     /* Atmosphere */
-    .sky {
+  
+  .sky {
       position: fixed;
-      inset: 0;
+      inset: 
+0;
       z-index: -2;
       background:
-        radial-gradient(ellipse 90% 55% at 70% -10%, rgba(232, 160, 69, 0.28), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 10% 20%, rgba(61, 138, 138, 0.18), transparent 50%),
-        linear-gradient(180deg, #0a1520 0%, var(--ink) 45%, #050b10 100%);
+     
+   radial-gradient(ellipse 90% 55% at 70% -10
+%, rgba(232, 160, 69, 0.28), transparent 55%)
+,
+        radial-gradient(ellipse 60% 40% at 
+10% 20%, rgba(61, 138, 138, 0.18), transparen
+t 50%),
+        linear-gradient(180deg, #0a15
+20 0%, var(--ink) 45%, #050b10 100%);
     }
-    .grain {
+ 
+   .grain {
       position: fixed;
-      inset: 0;
+      inse
+t: 0;
       z-index: -1;
       opacity: 0.07;
+
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background
+-image: url("data:image/svg+xml,%3Csvg viewBo
+x='0 0 200 200' xmlns='http://www.w3.org/2000
+/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence ty
+pe='fractalNoise' baseFrequency='0.85' numOct
+aves='4' stitchTiles='stitch'/%3E%3C/filter%3
+E%3Crect width='100%25' height='100%25' filte
+r='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .wrap {
-      width: min(1120px, calc(100% - 40px));
+    .wr
+ap {
+      width: min(1120px, calc(100% - 40p
+x));
       margin: 0 auto;
     }
 
-    /* Nav */
+    /* Nav 
+*/
     .nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      to
+p: 0; left: 0; right: 0;
       z-index: 50;
-      display: flex;
-      align-items: center;
+ 
+     display: flex;
+      align-items: center
+;
       justify-content: space-between;
-      padding: 18px 28px;
-      background: linear-gradient(180deg, rgba(7,16,24,0.92), rgba(7,16,24,0));
+     
+ padding: 18px 28px;
+      background: linear
+-gradient(180deg, rgba(7,16,24,0.92), rgba(7,
+16,24,0));
       backdrop-filter: blur(8px);
+
     }
     .nav-brand {
       display: flex;
-      align-items: baseline;
+ 
+     align-items: baseline;
       gap: 10px;
+
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing:
+ 0.04em;
     }
-    .nav-brand .cn { font-size: 18px; }
+    .nav-brand .cn { font-size
+: 18px; }
     .nav-brand .en {
-      font-family: var(--font-display);
-      font-size: 15px;
+      font-fam
+ily: var(--font-display);
+      font-size: 15
+px;
       color: var(--dawn-hot);
-      font-style: italic;
+      font-
+style: italic;
     }
     .nav-cta {
-      padding: 10px 18px;
+      pad
+ding: 10px 18px;
       border-radius: 999px;
+
       background: var(--dawn);
-      color: var(--ink);
+      color: v
+ar(--ink);
       font-size: 13px;
-      font-weight: 700;
-      transition: transform 0.2s, box-shadow 0.2s;
+      font-
+weight: 700;
+      transition: transform 0.2s
+, box-shadow 0.2s;
     }
     .nav-cta:hover {
+
       transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(232, 160, 69, 0.35);
+      box
+-shadow: 0 8px 24px rgba(232, 160, 69, 0.35);
+
     }
 
     /* Hero — one composition */
-    .hero {
+  
+  .hero {
       min-height: 100vh;
-      min-height: 100dvh;
+      min-
+height: 100dvh;
       display: grid;
-      align-items: end;
+      al
+ign-items: end;
       padding: 110px 0 48px;
+
       position: relative;
     }
-    .hero-grid {
+    .hero-gri
+d {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-
+columns: 1.05fr 1fr;
       gap: 48px;
-      align-items: end;
+      a
+lign-items: end;
     }
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-      .hero { padding-top: 96px; align-items: start; }
+    @media (max-width:
+ 900px) {
+      .hero-grid { grid-template-co
+lumns: 1fr; gap: 36px; }
+      .hero { paddin
+g-top: 96px; align-items: start; }
     }
 
-    .brand-mark {
-      font-family: var(--font-display);
-      font-size: clamp(56px, 9vw, 104px);
+   
+ .brand-mark {
+      font-family: var(--font-
+display);
+      font-size: clamp(56px, 9vw, 1
+04px);
       line-height: 0.92;
-      letter-spacing: -0.02em;
+      letter-
+spacing: -0.02em;
       color: var(--paper);
+
       animation: rise 0.9s ease both;
     }
-    .brand-mark em {
+ 
+   .brand-mark em {
       font-style: italic;
+
       color: var(--dawn-hot);
-      display: block;
+      display:
+ block;
       font-size: 0.42em;
-      margin-top: 10px;
+      margin
+-top: 10px;
       letter-spacing: 0.08em;
-      font-weight: 400;
+   
+   font-weight: 400;
     }
     .hero-line {
-      margin-top: 28px;
-      font-size: clamp(20px, 2.6vw, 28px);
+ 
+     margin-top: 28px;
+      font-size: clamp
+(20px, 2.6vw, 28px);
       font-weight: 600;
+
       max-width: 16em;
-      animation: rise 0.9s 0.08s ease both;
+      animation: rise 
+0.9s 0.08s ease both;
     }
     .hero-sub {
-      margin-top: 14px;
-      color: var(--fog);
+ 
+     margin-top: 14px;
+      color: var(--fog
+);
       font-size: 16px;
-      max-width: 28em;
-      animation: rise 0.9s 0.14s ease both;
+      max-width: 28
+em;
+      animation: rise 0.9s 0.14s ease bot
+h;
     }
     .cta-row {
       display: flex;
+
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 32px;
-      animation: rise 0.9s 0.2s ease both;
+     
+ margin-top: 32px;
+      animation: rise 0.9s
+ 0.2s ease both;
     }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
+   
+   display: inline-flex;
+      align-items: c
+enter;
       gap: 8px;
-      padding: 16px 26px;
+      padding: 16px 26
+px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--dawn-hot), var(--dawn));
+      backgrou
+nd: linear-gradient(135deg, var(--dawn-hot), 
+var(--dawn));
       color: var(--ink);
-      font-weight: 700;
+      
+font-weight: 700;
       font-size: 15px;
-      box-shadow: 0 12px 40px rgba(232, 160, 69, 0.28);
-      transition: transform 0.2s, box-shadow 0.2s;
+    
+  box-shadow: 0 12px 40px rgba(232, 160, 69, 
+0.28);
+      transition: transform 0.2s, box-
+shadow 0.2s;
     }
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 48px rgba(232, 160, 69, 0.4);
-    }
+ 
+     transform: translateY(-2px);
+      box-s
+hadow: 0 16px 48px rgba(232, 160, 69, 0.4);
+ 
+   }
     .btn-ghost {
-      display: inline-flex;
+      display: inline-f
+lex;
       align-items: center;
-      padding: 16px 22px;
+      padding
+: 16px 22px;
       border-radius: 14px;
-      border: 1px solid var(--line);
-      color: var(--fog);
+     
+ border: 1px solid var(--line);
+      color: 
+var(--fog);
       font-size: 14px;
-      font-weight: 500;
-      transition: border-color 0.2s, color 0.2s;
+      font
+-weight: 500;
+      transition: border-color 
+0.2s, color 0.2s;
     }
-    .btn-ghost:hover { border-color: var(--dawn); color: var(--paper); }
+    .btn-ghost:hover 
+{ border-color: var(--dawn); color: var(--pap
+er); }
     .trust-row {
-      margin-top: 22px;
+      margin-top: 22p
+x;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: wrap
+;
       gap: 16px 22px;
-      color: var(--fog-dim);
+      color: var(--fo
+g-dim);
       font-size: 12px;
-      animation: rise 0.9s 0.26s ease both;
+      animatio
+n: rise 0.9s 0.26s ease both;
     }
-    .trust-row span::before {
+    .trus
+t-row span::before {
       content: "";
-      display: inline-block;
-      width: 6px; height: 6px;
+     
+ display: inline-block;
+      width: 6px; hei
+ght: 6px;
       border-radius: 50%;
-      background: var(--ok);
+      bac
+kground: var(--ok);
       margin-right: 8px;
+
       vertical-align: 1px;
     }
 
-    /* Product mock */
+    /* Prod
+uct mock */
     .stage {
-      position: relative;
-      animation: float-in 1.1s 0.15s ease both;
+      position: rela
+tive;
+      animation: float-in 1.1s 0.15s ea
+se both;
     }
     .mock {
-      border-radius: 18px;
+      border-radiu
+s: 18px;
       border: 1px solid var(--line);
-      background: linear-gradient(160deg, rgba(22, 38, 52, 0.95), rgba(10, 18, 26, 0.98));
+
+      background: linear-gradient(160deg, rg
+ba(22, 38, 52, 0.95), rgba(10, 18, 26, 0.98))
+;
       box-shadow:
-        0 40px 80px rgba(0,0,0,0.45),
-        0 0 0 1px rgba(255,255,255,0.03) inset;
+        0 40px 80px rgba(
+0,0,0,0.45),
+        0 0 0 1px rgba(255,255,2
+55,0.03) inset;
       overflow: hidden;
-      transform: perspective(1200px) rotateY(-6deg) rotateX(4deg);
-      transition: transform 0.5s ease;
+     
+ transform: perspective(1200px) rotateY(-6deg
+) rotateX(4deg);
+      transition: transform 
+0.5s ease;
     }
-    .stage:hover .mock { transform: perspective(1200px) rotateY(-2deg) rotateX(1deg); }
+    .stage:hover .mock { tra
+nsform: perspective(1200px) rotateY(-2deg) ro
+tateX(1deg); }
     .mock-bar {
-      display: flex;
+      display:
+ flex;
       align-items: center;
-      gap: 8px;
+      gap: 
+8px;
       padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,0.02);
+      border-b
+ottom: 1px solid var(--line);
+      backgroun
+d: rgba(255,255,255,0.02);
     }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #4a5562; }
-    .dot:nth-child(1) { background: #e07a5f; }
-    .dot:nth-child(2) { background: #e8a045; }
-    .dot:nth-child(3) { background: #6ecf9b; }
+    .dot { w
+idth: 9px; height: 9px; border-radius: 50%; b
+ackground: #4a5562; }
+    .dot:nth-child(1) {
+ background: #e07a5f; }
+    .dot:nth-child(2)
+ { background: #e8a045; }
+    .dot:nth-child(
+3) { background: #6ecf9b; }
     .mock-title {
+
       margin-left: 8px;
-      font-size: 12px;
+      font-size: 12p
+x;
       color: var(--fog-dim);
-      letter-spacing: 0.06em;
+      letter-
+spacing: 0.06em;
     }
-    .mock-body { padding: 18px; }
+    .mock-body { paddi
+ng: 18px; }
     .mock-scenes {
-      display: grid;
+      display:
+ grid;
       grid-template-columns: 1fr 1fr;
+
       gap: 12px;
     }
     .scene-card {
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.03);
+    
+  border-radius: 14px;
+      border: 1px soli
+d var(--line);
+      background: rgba(255,255
+,255,0.03);
       padding: 14px;
-      position: relative;
+      positi
+on: relative;
       overflow: hidden;
     }
-    .scene-card::after {
+ 
+   .scene-card::after {
       content: "";
-      position: absolute;
-      inset: auto -20% -40% auto;
+  
+    position: absolute;
+      inset: auto -20
+% -40% auto;
       width: 80px; height: 80px;
-      background: radial-gradient(circle, rgba(232,160,69,0.2), transparent 70%);
+
+      background: radial-gradient(circle, rg
+ba(232,160,69,0.2), transparent 70%);
     }
-    .scene-card.active {
-      border-color: rgba(232, 160, 69, 0.45);
-      box-shadow: 0 0 0 1px rgba(232, 160, 69, 0.12);
+ 
+   .scene-card.active {
+      border-color: r
+gba(232, 160, 69, 0.45);
+      box-shadow: 0 
+0 0 1px rgba(232, 160, 69, 0.12);
     }
-    .scene-num {
+    .
+scene-num {
       width: 34px; height: 34px;
+
       border-radius: 10px;
-      display: grid; place-items: center;
-      font-weight: 700;
+      display: gri
+d; place-items: center;
+      font-weight: 70
+0;
       font-size: 14px;
-      color: var(--ink);
-      background: linear-gradient(135deg, var(--dawn-hot), var(--dawn));
-      margin-bottom: 10px;
+      color: var(--
+ink);
+      background: linear-gradient(135de
+g, var(--dawn-hot), var(--dawn));
+      margi
+n-bottom: 10px;
     }
-    .scene-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .scene-meta { font-size: 11px; color: var(--fog-dim); }
+    .scene-name { font-
+size: 14px; font-weight: 600; margin-bottom: 
+4px; }
+    .scene-meta { font-size: 11px; col
+or: var(--fog-dim); }
     .launch-btn {
-      margin-top: 12px;
+     
+ margin-top: 12px;
       width: 100%;
-      padding: 8px;
+      p
+adding: 8px;
       border: 0;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--dawn), #c97a2e);
-      color: var(--ink);
+      border-ra
+dius: 10px;
+      background: linear-gradient
+(135deg, var(--dawn), #c97a2e);
+      color: 
+var(--ink);
       font-size: 12px;
-      font-weight: 700;
+      font
+-weight: 700;
       cursor: default;
     }
-    .pulse {
-      animation: pulse-glow 2.4s ease-in-out infinite;
+  
+  .pulse {
+      animation: pulse-glow 2.4s e
+ase-in-out infinite;
     }
     .halo {
-      position: absolute;
-      inset: 12% -8% -10% 8%;
-      background: radial-gradient(ellipse at center, rgba(232,160,69,0.18), transparent 65%);
+      
+position: absolute;
+      inset: 12% -8% -10%
+ 8%;
+      background: radial-gradient(ellips
+e at center, rgba(232,160,69,0.18), transpare
+nt 65%);
       z-index: -1;
-      filter: blur(8px);
-      animation: breathe 4s ease-in-out infinite;
+      filter: blu
+r(8px);
+      animation: breathe 4s ease-in-o
+ut infinite;
     }
 
     /* Sections */
-    section { padding: 88px 0; }
+    se
+ction { padding: 88px 0; }
     .sec-kicker {
+
       color: var(--dawn);
-      font-size: 12px;
+      font-size: 12
+px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spac
+ing: 0.16em;
       text-transform: uppercase;
+
       margin-bottom: 12px;
     }
-    .sec-title {
+    .sec-ti
+tle {
       font-family: var(--font-display);
+
       font-size: clamp(32px, 4.5vw, 48px);
-      line-height: 1.15;
-      margin-bottom: 16px;
+ 
+     line-height: 1.15;
+      margin-bottom: 
+16px;
       max-width: 14em;
     }
-    .sec-lead {
+    .sec-l
+ead {
       color: var(--fog);
-      font-size: 16px;
+      font-siz
+e: 16px;
       max-width: 36em;
-      margin-bottom: 40px;
+      margin-
+bottom: 40px;
     }
 
     .pain {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: rgba(0,0,0,0.22);
+      border
+-top: 1px solid var(--line);
+      border-bot
+tom: 1px solid var(--line);
+      background:
+ rgba(0,0,0,0.22);
     }
     .pain-list {
-      display: grid;
+   
+   display: grid;
       gap: 18px;
-      max-width: 640px;
+      max-
+width: 640px;
     }
     .pain-item {
-      display: grid;
-      grid-template-columns: 28px 1fr;
+      di
+splay: grid;
+      grid-template-columns: 28p
+x 1fr;
       gap: 14px;
-      align-items: start;
+      align-items: st
+art;
       color: var(--fog);
-      font-size: 16px;
+      font-size
+: 16px;
     }
     .pain-x {
-      width: 28px; height: 28px;
+      width: 28px
+; height: 28px;
       border-radius: 8px;
-      display: grid; place-items: center;
-      background: rgba(224, 122, 95, 0.15);
-      color: #e07a5f;
+   
+   display: grid; place-items: center;
+      
+background: rgba(224, 122, 95, 0.15);
+      c
+olor: #e07a5f;
       font-weight: 700;
-      font-size: 14px;
+      
+font-size: 14px;
     }
 
     .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      di
+splay: grid;
+      grid-template-columns: rep
+eat(3, 1fr);
       gap: 20px;
     }
-    @media (max-width: 800px) {
-      .steps { grid-template-columns: 1fr; }
+    @medi
+a (max-width: 800px) {
+      .steps { grid-te
+mplate-columns: 1fr; }
     }
     .step {
-      padding: 28px 24px;
-      border-radius: 20px;
+    
+  padding: 28px 24px;
+      border-radius: 20
+px;
       border: 1px solid var(--line);
-      background: var(--panel);
-      backdrop-filter: blur(12px);
-      transition: border-color 0.25s, transform 0.25s;
+    
+  background: var(--panel);
+      backdrop-fi
+lter: blur(12px);
+      transition: border-co
+lor 0.25s, transform 0.25s;
     }
-    .step:hover {
-      border-color: rgba(232, 160, 69, 0.35);
+    .step:h
+over {
+      border-color: rgba(232, 160, 69,
+ 0.35);
       transform: translateY(-4px);
-    }
+  
+  }
     .step-n {
-      font-family: var(--font-display);
+      font-family: var(--fo
+nt-display);
       font-size: 40px;
-      color: var(--dawn);
+      col
+or: var(--dawn);
       line-height: 1;
-      margin-bottom: 14px;
-      font-style: italic;
+      
+margin-bottom: 14px;
+      font-style: italic
+;
     }
-    .step h3 { font-size: 18px; margin-bottom: 8px; }
-    .step p { color: var(--fog-dim); font-size: 14px; }
+    .step h3 { font-size: 18px; margi
+n-bottom: 8px; }
+    .step p { color: var(--f
+og-dim); font-size: 14px; }
 
     .who {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+     
+ display: grid;
+      grid-template-columns: 
+repeat(4, 1fr);
       gap: 14px;
     }
-    @media (max-width: 900px) {
-      .who { grid-template-columns: 1fr 1fr; }
+    @m
+edia (max-width: 900px) {
+      .who { grid-t
+emplate-columns: 1fr 1fr; }
     }
-    .who-item {
+    .who-it
+em {
       padding: 22px 18px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--line);
+      border-r
+adius: 16px;
+      background: rgba(255,255,2
+55,0.03);
+      border: 1px solid var(--line)
+;
     }
     .who-item strong {
-      display: block;
+      display:
+ block;
       margin-bottom: 6px;
-      font-size: 15px;
+      font-
+size: 15px;
     }
-    .who-item span { color: var(--fog-dim); font-size: 13px; }
+    .who-item span { color:
+ var(--fog-dim); font-size: 13px; }
 
-    .price-grid {
+    .pri
+ce-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-tem
+plate-columns: repeat(4, 1fr);
+      gap: 14p
+x;
       margin-top: 28px;
     }
-    @media (max-width: 900px) {
-      .price-grid { grid-template-columns: 1fr 1fr; }
+    @media (
+max-width: 900px) {
+      .price-grid { grid-
+template-columns: 1fr 1fr; }
     }
-    @media (max-width: 520px) {
-      .price-grid { grid-template-columns: 1fr; }
+    @media
+ (max-width: 520px) {
+      .price-grid { gri
+d-template-columns: 1fr; }
     }
-    .price-card {
+    .price-c
+ard {
       padding: 22px 18px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
+      border-
+radius: 18px;
+      border: 1px solid var(--l
+ine);
       background: var(--panel);
-      backdrop-filter: blur(12px);
-      display: flex;
+      b
+ackdrop-filter: blur(12px);
+      display: fl
+ex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.25s, transform 0.25s;
+      gap: 
+8px;
+      transition: border-color 0.25s, tr
+ansform 0.25s;
     }
     .price-card:hover {
+
       border-color: rgba(232, 160, 69, 0.4);
+
       transform: translateY(-3px);
     }
-    .price-card.featured {
-      border-color: rgba(232, 160, 69, 0.45);
-      box-shadow: 0 0 0 1px rgba(232, 160, 69, 0.12);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(232,160,69,0.14), transparent 60%),
+    
+.price-card.featured {
+      border-color: rg
+ba(232, 160, 69, 0.45);
+      box-shadow: 0 0
+ 0 1px rgba(232, 160, 69, 0.12);
+      backgr
+ound:
+        radial-gradient(ellipse at 50% 
+0%, rgba(232,160,69,0.14), transparent 60%),
+
         var(--panel);
     }
-    .price-card .tier {
+    .price-card .
+tier {
       font-size: 14px;
-      font-weight: 700;
+      font-weig
+ht: 700;
       color: var(--dawn-hot);
     }
+
     .price-card .amount {
-      font-family: var(--font-display);
+      font-family: 
+var(--font-display);
       font-size: 36px;
-      line-height: 1.1;
-      color: var(--paper);
+ 
+     line-height: 1.1;
+      color: var(--pap
+er);
     }
     .price-card .amount small {
-      font-family: var(--font-body);
-      font-size: 13px;
+  
+    font-family: var(--font-body);
+      font
+-size: 13px;
       font-weight: 500;
-      color: var(--fog-dim);
+      co
+lor: var(--fog-dim);
       margin-left: 4px;
+
     }
     .price-card .meta {
-      font-size: 13px;
+      font-size
+: 13px;
       color: var(--fog-dim);
-      margin-top: 4px;
+      ma
+rgin-top: 4px;
     }
     .perm-table {
-      width: 100%;
+      
+width: 100%;
       margin-top: 28px;
-      border-collapse: collapse;
-      font-size: 14px;
+      bo
+rder-collapse: collapse;
+      font-size: 14p
+x;
     }
     .perm-table th,
-    .perm-table td {
+    .perm-table 
+td {
       padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--line);
+      text-ali
+gn: left;
+      border-bottom: 1px solid var(
+--line);
     }
     .perm-table th {
-      color: var(--fog-dim);
+      col
+or: var(--fog-dim);
       font-weight: 500;
-      font-size: 12px;
-      letter-spacing: 0.06em;
+ 
+     font-size: 12px;
+      letter-spacing: 0
+.06em;
     }
-    .perm-table td { color: var(--fog); }
-    .perm-table td strong { color: var(--dawn-hot); font-weight: 700; }
+    .perm-table td { color: var(
+--fog); }
+    .perm-table td strong { color: 
+var(--dawn-hot); font-weight: 700; }
 
-    .offer {
+    .of
+fer {
       text-align: center;
-      padding: 72px 28px;
+      padding
+: 72px 28px;
       border-radius: 28px;
-      border: 1px solid rgba(232, 160, 69, 0.28);
+     
+ border: 1px solid rgba(232, 160, 69, 0.28);
+
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(232,160,69,0.18), transparent 55%),
-        linear-gradient(180deg, rgba(20,36,48,0.9), rgba(10,18,26,0.95));
-    }
-    .offer .sec-title { margin-left: auto; margin-right: auto; }
-    .offer .sec-lead { margin-left: auto; margin-right: auto; }
-    .price-pill {
+        radial-gradient(ell
+ipse at 50% 0%, rgba(232,160,69,0.18), transp
+arent 55%),
+        linear-gradient(180deg, r
+gba(20,36,48,0.9), rgba(10,18,26,0.95));
+    
+}
+    .offer .sec-title { margin-left: auto; 
+margin-right: auto; }
+    .offer .sec-lead { 
+margin-left: auto; margin-right: auto; }
+    
+.price-pill {
       display: inline-flex;
-      gap: 10px;
+   
+   gap: 10px;
       align-items: center;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(110, 207, 155, 0.12);
+    
+  padding: 10px 16px;
+      border-radius: 99
+9px;
+      background: rgba(110, 207, 155, 0.
+12);
       color: var(--ok);
-      font-size: 13px;
+      font-size:
+ 13px;
       font-weight: 600;
-      margin-bottom: 22px;
+      margin-b
+ottom: 22px;
     }
 
     .faq {
-      display: grid;
+      display:
+ grid;
       gap: 12px;
-      max-width: 720px;
+      max-width: 720p
+x;
     }
     details {
-      border: 1px solid var(--line);
+      border: 1px soli
+d var(--line);
       border-radius: 14px;
-      padding: 16px 18px;
-      background: rgba(255,255,255,0.02);
+   
+   padding: 16px 18px;
+      background: rgba
+(255,255,255,0.02);
     }
     summary {
-      cursor: pointer;
+     
+ cursor: pointer;
       font-weight: 600;
-      list-style: none;
+   
+   list-style: none;
     }
-    summary::-webkit-details-marker { display: none; }
-    details p {
+    summary::-webk
+it-details-marker { display: none; }
+    deta
+ils p {
       margin-top: 10px;
-      color: var(--fog-dim);
+      color: 
+var(--fog-dim);
       font-size: 14px;
     }
 
+
     footer {
       padding: 40px 0 56px;
-      border-top: 1px solid var(--line);
-      color: var(--fog-dim);
+   
+   border-top: 1px solid var(--line);
+      c
+olor: var(--fog-dim);
       font-size: 13px;
+
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 24px;
-      justify-content: space-between;
+ 
+     gap: 12px 24px;
+      justify-content: s
+pace-between;
     }
-    footer a:hover { color: var(--dawn-hot); }
+    footer a:hover { colo
+r: var(--dawn-hot); }
 
     @keyframes rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+
+      from { opacity: 0; transform: translate
+Y(18px); }
+      to { opacity: 1; transform: 
+translateY(0); }
     }
-    @keyframes float-in {
-      from { opacity: 0; transform: translateY(28px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes float-i
+n {
+      from { opacity: 0; transform: trans
+lateY(28px) scale(0.98); }
+      to { opacity
+: 1; transform: translateY(0) scale(1); }
+   
+ }
     @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(232,160,69,0.35); }
-      50% { box-shadow: 0 0 0 8px rgba(232,160,69,0); }
+      0%, 100%
+ { box-shadow: 0 0 0 0 rgba(232,160,69,0.35);
+ }
+      50% { box-shadow: 0 0 0 8px rgba(232
+,160,69,0); }
     }
     @keyframes breathe {
-      0%, 100% { opacity: 0.7; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.04); }
+
+      0%, 100% { opacity: 0.7; transform: sca
+le(1); }
+      50% { opacity: 1; transform: s
+cale(1.04); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+    @media (prefers-redu
+ced-motion: reduce) {
+      *, *::before, *::
+after {
         animation: none !important;
-        transition: none !important;
+ 
+       transition: none !important;
       }
-    }
+ 
+   }
   </style>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="
+sky" aria-hidden="true"></div>
+  <div class="
+grain" aria-hidden="true"></div>
 
-  <header class="nav">
+  <header c
+lass="nav">
     <div class="nav-brand">
-      <span class="cn">启程典</span>
-      <span class="en">RiseDock</span>
+     
+ <span class="cn">启程典</span>
+      <spa
+n class="en">RiseDock</span>
     </div>
-    <div style="display:flex;align-items:center;gap:14px;">
-      <a href="#pricing" style="font-size:13px;color:var(--fog);font-weight:500;">价格</a>
-      <a class="nav-cta" href="#download">免费下载</a>
+    <
+div style="display:flex;align-items:center;ga
+p:14px;">
+      <a href="#pricing" style="fon
+t-size:13px;color:var(--fog);font-weight:500;
+">价格</a>
+      <a class="nav-cta" href="#
+download">免费下载</a>
     </div>
-  </header>
+  </hea
+der>
 
   <main>
     <section class="hero">
-      <div class="wrap hero-grid">
+   
+   <div class="wrap hero-grid">
         <div>
+
           <h1 class="brand-mark">
-            启程典
+          
+  启程典
             <em>RiseDock</em>
-          </h1>
-          <p class="hero-line">你的桌面，从此只剩一个图标。</p>
+   
+       </h1>
+          <p class="hero-line">�
+��的桌面，从此只剩一个图标。</p>
+
           <p class="hero-sub">
-            <strong style="color:var(--dawn-hot);font-weight:600;">一个场景，一键开工。</strong>
-            把软件、文件、文件夹、网址收进场景——点一下，按你设的顺序依次启动。
+            <
+strong style="color:var(--dawn-hot);font-weig
+ht:600;">一个场景，一键开工。</stro
+ng>
+            把软件、文件、文件�
+�、网址收进场景——点一下，按�
+�设的顺序依次启动。
           </p>
-          <div class="cta-row">
-            <a class="btn-primary" href="#download">
-              免费下载 Windows 版 →
-            </a>
-            <a class="btn-ghost" href="#how">30 秒看懂怎么用</a>
-          </div>
+ 
+         <div class="cta-row">
+            <a
+ class="btn-primary" href="#download">
+      
+        免费下载 Windows 版 →
+        
+    </a>
+            <a class="btn-ghost" hre
+f="#how">30 秒看懂怎么用</a>
+          
+</div>
           <div class="trust-row">
-            <span>本地运行 · 不上传场景数据</span>
-            <span>自动备份 · 可一键恢复</span>
-            <span>免费额度可用</span>
-            <span>Win10 / 11 64 位</span>
+    
+        <span>本地运行 · 不上传场景
+数据</span>
+            <span>自动备份 
+· 可一键恢复</span>
+            <span>�
+��费额度可用</span>
+            <span>Wi
+n10 / 11 64 位</span>
           </div>
-        </div>
+     
+   </div>
 
         <div class="stage">
-          <div class="halo" aria-hidden="true"></div>
-          <div class="mock" aria-hidden="true">
+      
+    <div class="halo" aria-hidden="true"></di
+v>
+          <div class="mock" aria-hidden="t
+rue">
             <div class="mock-bar">
-              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <span class="mock-title">启程典 · 场景工作台</span>
+    
+          <span class="dot"></span><span clas
+s="dot"></span><span class="dot"></span>
+    
+          <span class="mock-title">启程典 
+· 场景工作台</span>
             </div>
+
             <div class="mock-body">
-              <div class="mock-scenes">
-                <div class="scene-card active">
-                  <div class="scene-num">1</div>
-                  <div class="scene-name">直播开播</div>
-                  <div class="scene-meta">已收纳 6 项 · 间隔 3 秒</div>
-                  <button class="launch-btn pulse" type="button">🚀 一键启动</button>
+         
+     <div class="mock-scenes">
+              
+  <div class="scene-card active">
+           
+       <div class="scene-num">1</div>
+       
+           <div class="scene-name">直播开�
+��</div>
+                  <div class="scene-
+meta">已收纳 6 项 · 间隔 3 秒</div>
+ 
+                 <button class="launch-btn pu
+lse" type="button">🚀 一键启动</button>
+
                 </div>
-                <div class="scene-card">
-                  <div class="scene-num">2</div>
-                  <div class="scene-name">上班开工</div>
-                  <div class="scene-meta">已收纳 5 项 · 微信 / 邮箱 / 文档</div>
+                <div 
+class="scene-card">
+                  <div cl
+ass="scene-num">2</div>
+                  <di
+v class="scene-name">上班开工</div>
+     
+             <div class="scene-meta">已收�
+� 5 项 · 微信 / 邮箱 / 文档</div>
+   
+             </div>
+                <div clas
+s="scene-card">
+                  <div class=
+"scene-num">3</div>
+                  <div cl
+ass="scene-name">写代码</div>
+            
+      <div class="scene-meta">已收纳 8 项
+ · IDE / 终端 / 预览</div>
+             
+   </div>
+                <div class="scene-c
+ard">
+                  <div class="scene-num
+">4</div>
+                  <div class="scene
+-name">设计冲刺</div>
+                  <
+div class="scene-meta">已收纳 4 项 · 素
+材 / 参考板</div>
                 </div>
-                <div class="scene-card">
-                  <div class="scene-num">3</div>
-                  <div class="scene-name">写代码</div>
-                  <div class="scene-meta">已收纳 8 项 · IDE / 终端 / 预览</div>
-                </div>
-                <div class="scene-card">
-                  <div class="scene-num">4</div>
-                  <div class="scene-name">设计冲刺</div>
-                  <div class="scene-meta">已收纳 4 项 · 素材 / 参考板</div>
-                </div>
+
               </div>
             </div>
-          </div>
+     
+     </div>
         </div>
       </div>
-    </section>
+    <
+/section>
 
-    <section class="pain" id="pain">
+    <section class="pain" id="pain
+">
       <div class="wrap">
-        <p class="sec-kicker">熟悉吗</p>
-        <h2 class="sec-title">每天开机，都在重复同一件事。</h2>
-        <p class="sec-lead">微信、浏览器、文档、直播工具、IDE……一个个双击，还要等前一个起来。少则五六个，多则十几个。</p>
+        <p class=
+"sec-kicker">熟悉吗</p>
+        <h2 class=
+"sec-title">每天开机，都在重复同一
+件事。</h2>
+        <p class="sec-lead">�
+�信、浏览器、文档、直播工具、ID
+E……一个个双击，还要等前一个�
+�来。少则五六个，多则十几个。</
+p>
         <div class="pain-list">
-          <div class="pain-item"><span class="pain-x">×</span><div>桌面图标越堆越乱，找个快捷方式要扫一圈。</div></div>
-          <div class="pain-item"><span class="pain-x">×</span><div>换场景（直播 / 上班 / 开黑）就要重新点一遍。</div></div>
-          <div class="pain-item"><span class="pain-x">×</span><div>同时狂开又卡——其实只需要「按顺序、带间隔」。</div></div>
+          
+<div class="pain-item"><span class="pain-x">�
+�</span><div>桌面图标越堆越乱，找�
+�快捷方式要扫一圈。</div></div>
+    
+      <div class="pain-item"><span class="pai
+n-x">×</span><div>换场景（直播 / 上�
+� / 开黑）就要重新点一遍。</div></
+div>
+          <div class="pain-item"><span c
+lass="pain-x">×</span><div>同时狂开又�
+�——其实只需要「按顺序、带间�
+�」。</div></div>
         </div>
-      </div>
+      </di
+v>
     </section>
 
     <section id="how">
-      <div class="wrap">
-        <p class="sec-kicker">怎么用</p>
-        <h2 class="sec-title">三步，把「手忙脚乱」变成「一点即开」。</h2>
-        <p class="sec-lead">不学复杂工作流。建场景、丢进去、一键启动——完事。</p>
-        <div class="steps">
-          <article class="step">
-            <div class="step-n">01</div>
-            <h3>建场景 · 可置顶 · 可分组</h3>
-            <p>直播、上班、写代码……一类工作一个场景。重要场景<strong>右键置顶</strong>钉在首页；多了就用<strong>一层分组</strong>收成文件夹，点进去看、返回即回首页。首页可切<strong>卡片 / 九宫格 / 列表</strong>三种视图。</p>
+   
+   <div class="wrap">
+        <p class="sec-k
+icker">怎么用</p>
+        <h2 class="sec-t
+itle">三步，把「手忙脚乱」变成「
+一点即开」。</h2>
+        <p class="sec
+-lead">不学复杂工作流。建场景、�
+�进去、一键启动——完事。</p>
+   
+     <div class="steps">
+          <article c
+lass="step">
+            <div class="step-n">
+01</div>
+            <h3>建场景 · 可置�
+�� · 可分组</h3>
+            <p>直播、
+上班、写代码……一类工作一个场
+景。重要场景<strong>右键置顶</stron
+g>钉在首页；多了就用<strong>一层�
+�组</strong>收成文件夹，点进去看�
+�返回即回首页。首页可切<strong>卡
+片 / 九宫格 / 列表</strong>四种视图（另有场景导航侧栏）
+。</p>
           </article>
-          <article class="step">
-            <div class="step-n">02</div>
-            <h3>收纳你的工具</h3>
-            <p>应用、文件、文件夹、网址都能放进去——可「+ 添加 / 批量添加」，也可从资源管理器<strong>直接拖入</strong>场景。可设启动间隔，避免同时挤爆系统。</p>
+          <artic
+le class="step">
+            <div class="step
+-n">02</div>
+            <h3>收纳你的工�
+��</h3>
+            <p>应用、文件、文�
+��夹、网址都能放进去——可「+ �
+�加 / 批量添加」，也可从资源管�
+�器<strong>直接拖入</strong>场景。可
+设启动间隔，避免同时挤爆系统。
+</p>
           </article>
-          <article class="step">
-            <div class="step-n">03</div>
-            <h3>一点，全部起来</h3>
-            <p>热键或按钮一键启动该场景内所有已启用的启动项。另有<strong>快捷启动</strong>（单条热键打开一个东西）与<strong>系统组件</strong>面板（关机 / 此电脑等，单击即用）。场景配置还会按频率自动备份，换机或误操作也能找回。</p>
+          <article 
+class="step">
+            <div class="step-n"
+>03</div>
+            <h3>一点，全部起�
+��</h3>
+            <p>热键或按钮一键�
+��动该场景内所有已启用的启动项�
+��另有<strong>快捷启动</strong>（单�
+�热键打开一个东西）与<strong>系统
+组件</strong>面板（关机 / 此电脑等
+，单击即用）。场景配置还会按频
+率自动备份，换机或误操作也能找
+回。</p>
           </article>
-        </div>
+        </div
+>
       </div>
     </section>
 
     <section>
+
       <div class="wrap">
-        <p class="sec-kicker">谁在用</p>
-        <h2 class="sec-title">不是又一个启动器，是「开工开关」。</h2>
-        <div class="who" style="margin-top: 28px;">
-          <div class="who-item"><strong>主播 / 创作者</strong><span>OBS、伴侣、抖音、音乐——开播前一点齐。</span></div>
-          <div class="who-item"><strong>上班族</strong><span>微信、邮箱、浏览器、办公套件，开机即进状态。</span></div>
-          <div class="who-item"><strong>开发者</strong><span>IDE、终端、文档、预览站，按项目场景切换。</span></div>
-          <div class="who-item"><strong>多项目切换</strong><span>客户 A / 客户 B 各一套工具链，少踩错窗口。</span></div>
+        <p class="se
+c-kicker">谁在用</p>
+        <h2 class="se
+c-title">不是又一个启动器，是「开
+工开关」。</h2>
+        <div class="who"
+ style="margin-top: 28px;">
+          <div cl
+ass="who-item"><strong>主播 / 创作者</st
+rong><span>OBS、伴侣、抖音、音乐—�
+��开播前一点齐。</span></div>
+        
+  <div class="who-item"><strong>上班族</st
+rong><span>微信、邮箱、浏览器、办�
+��套件，开机即进状态。</span></div>
+
+          <div class="who-item"><strong>开�
+��者</strong><span>IDE、终端、文档、�
+��览站，按项目场景切换。</span></d
+iv>
+          <div class="who-item"><strong>�
+��项目切换</strong><span>客户 A / 客�
+� B 各一套工具链，少踩错窗口。</
+span></div>
         </div>
       </div>
-    </section>
+    <
+/section>
 
     <section id="pricing">
-      <div class="wrap">
-        <p class="sec-kicker">价格</p>
-        <h2 class="sec-title">先免费用起来，重度再升级。</h2>
-        <p class="sec-lead">订阅越久越省；永久版一机一码，多台打包递减。可先领<strong style="color:var(--dawn-hot)"> 7 天全功能试用</strong>（每台电脑一次）。功能解锁一致：无限场景 / 启动项 · <strong style="color:var(--dawn-hot)">场景置顶与分组</strong> · 拖拽排序 · 批量导入 · 资源管理器拖入添加 · <strong style="color:var(--dawn-hot)">快捷启动与系统组件</strong>。免费与付费均含<strong style="color:var(--dawn-hot)">自动备份</strong>。</p>
+      <
+div class="wrap">
+        <p class="sec-kicke
+r">价格</p>
+        <h2 class="sec-title">�
+��免费用起来，重度再升级。</h2>
+ 
+       <p class="sec-lead">订阅越久越省
+；永久版一机一码，多台打包递减
+。可先领<strong style="color:var(--dawn-h
+ot)"> 7 天全功能试用</strong>（每台�
+��脑一次）。功能解锁一致：无限�
+��景 / 启动项 · <strong style="color:var
+(--dawn-hot)">场景置顶与分组</strong> 
+· 拖拽排序 · 批量导入 · 资源管�
+��器拖入添加 · <strong style="color:var
+(--dawn-hot)">快捷启动与系统组件</st
+rong>。免费与付费均含<strong style="c
+olor:var(--dawn-hot)">自动备份</strong>�
+�</p>
         <div class="price-grid">
+      
+    <article class="price-card">
+            
+<div class="tier">白银月卡</div>
+        
+    <div class="amount">¥9.9<small>/ 30 天<
+/small></div>
+            <p class="meta">全
+部功能 · 适合先试</p>
+          </art
+icle>
           <article class="price-card">
-            <div class="tier">白银月卡</div>
-            <div class="amount">¥9.9<small>/ 30 天</small></div>
-            <p class="meta">全部功能 · 适合先试</p>
+
+            <div class="tier">黄金季卡</d
+iv>
+            <div class="amount">¥24.9<sm
+all>/ 90 天</small></div>
+            <p cla
+ss="meta">约 ¥8.3/月 · 比月卡省 16%</
+p>
           </article>
-          <article class="price-card">
-            <div class="tier">黄金季卡</div>
-            <div class="amount">¥24.9<small>/ 90 天</small></div>
-            <p class="meta">约 ¥8.3/月 · 比月卡省 16%</p>
+          <article cl
+ass="price-card featured">
+            <div c
+lass="tier">铂金年卡 · 推荐</div>
+    
+        <div class="amount">¥79<small>/ 365 
+天</small></div>
+            <p class="meta"
+>约 ¥6.6/月 · 比月卡省 33%</p>
+      
+    </article>
+          <article class="pric
+e-card">
+            <div class="tier">永久
+版</div>
+            <div class="amount">¥1
+28<small>起 / 台</small></div>
+            
+<p class="meta">买断终身更新 · 多台�
+��划算</p>
           </article>
-          <article class="price-card featured">
-            <div class="tier">铂金年卡 · 推荐</div>
-            <div class="amount">¥79<small>/ 365 天</small></div>
-            <p class="meta">约 ¥6.6/月 · 比月卡省 33%</p>
-          </article>
-          <article class="price-card">
-            <div class="tier">永久版</div>
-            <div class="amount">¥128<small>起 / 台</small></div>
-            <p class="meta">买断终身更新 · 多台更划算</p>
-          </article>
-        </div>
-        <table class="perm-table" aria-label="永久版多台价格">
-          <thead>
-            <tr><th>永久版台数</th><th>总价</th><th>单台</th><th>说明</th></tr>
+        </d
+iv>
+        <table class="perm-table" aria-la
+bel="永久版多台价格">
+          <thead
+>
+            <tr><th>永久版台数</th><th
+>总价</th><th>单台</th><th>说明</th></t
+r>
           </thead>
           <tbody>
-            <tr><td>1 台</td><td><strong>¥128</strong></td><td>¥128</td><td>基准</td></tr>
-            <tr><td>2 台</td><td><strong>¥168</strong></td><td>¥84</td><td>省 ¥88</td></tr>
-            <tr><td>3 台</td><td><strong>¥198</strong></td><td>¥66</td><td>省 ¥186</td></tr>
-            <tr><td>4 台</td><td><strong>¥218</strong></td><td>¥54.5</td><td>省 ¥294</td></tr>
-            <tr><td>5 台</td><td><strong>¥228</strong></td><td>¥45.6</td><td>省 ¥412</td></tr>
-            <tr><td>6 台起</td><td colspan="3">每台 +¥10（封底）</td></tr>
-          </tbody>
+     
+       <tr><td>1 台</td><td><strong>¥128</s
+trong></td><td>¥128</td><td>基准</td></tr>
+
+            <tr><td>2 台</td><td><strong>¥
+168</strong></td><td>¥84</td><td>省 ¥88</t
+d></tr>
+            <tr><td>3 台</td><td><st
+rong>¥198</strong></td><td>¥66</td><td>省 
+¥186</td></tr>
+            <tr><td>4 台</td
+><td><strong>¥218</strong></td><td>¥54.5</t
+d><td>省 ¥294</td></tr>
+            <tr><td
+>5 台</td><td><strong>¥228</strong></td><td
+>¥45.6</td><td>省 ¥412</td></tr>
+         
+   <tr><td>6 台起</td><td colspan="3">每�
+� +¥10（封底）</td></tr>
+          </tbo
+dy>
         </table>
-        <p class="sec-lead" style="margin-top:22px;margin-bottom:0;">免费额度：3 场景 × 每场景 10 个启动项。订阅 / 永久均为一机一码；过期保留最早 3 个场景（每个场景最早 10 项），数据不删，续费解冻。</p>
+        <p class="sec-le
+ad" style="margin-top:22px;margin-bottom:0;">
+免费额度：3 场景 × 每场景 10 个�
+�动项。订阅 / 永久均为一机一码�
+�过期保留最早 3 个场景（每个场�
+�最早 10 项），数据不删，续费解�
+��。</p>
       </div>
     </section>
 
-    <section>
+    <s
+ection>
       <div class="wrap">
-        <div class="offer" id="download">
-          <div class="price-pill">免费版可用 · 3 场景 × 每场景 10 项</div>
-          <h2 class="sec-title">下载 Windows 版，桌面只留一个图标。</h2>
-          <p class="sec-lead">安装包约数 MB。国内用户任选下方地址（蓝奏免会员）；发版后会在此同步最新包。</p>
-          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:8px;">
-            <a class="btn-primary" href="https://wwbrt.lanzouu.com/b01euo8frg" id="dl-cn-1" target="_blank" rel="noopener">
-              国内下载地址 ① → 蓝奏云（推荐）
+        <div
+ class="offer" id="download">
+          <div 
+class="price-pill">免费版可用 · 3 场�
+� × 每场景 10 项</div>
+          <h2 cla
+ss="sec-title">下载 Windows 版，桌面只
+留一个图标。</h2>
+          <p class="s
+ec-lead">安装包约数 MB。国内用户任
+选下方地址（蓝奏免会员）；发版
+后会在此同步最新包。</p>
+          
+<div style="display:flex;flex-direction:colum
+n;gap:12px;align-items:flex-start;margin-top:
+8px;">
+            <a class="btn-primary" hre
+f="https://wwbrt.lanzouu.com/b01euo8frg" id="
+dl-cn-1" target="_blank" rel="noopener">
+    
+          国内下载地址 ① → 蓝奏�
+�（推荐）
             </a>
-            <p style="margin:0;font-size:13px;color:var(--fog-dim);">
-              提取码：<strong style="color:var(--dawn-hot);letter-spacing:0.06em;">brza</strong>
+            <p
+ style="margin:0;font-size:13px;color:var(--f
+og-dim);">
+              提取码：<strong 
+style="color:var(--dawn-hot);letter-spacing:0
+.06em;">brza</strong>
             </p>
-            <a class="btn-ghost" href="https://github.com/YottaMeta/RiseDock/releases" id="dl-cn-2" style="border-color:var(--dawn);color:var(--dawn-hot);" target="_blank" rel="noopener">
-              国内下载地址 ② → GitHub Releases
+      
+      <a class="btn-ghost" href="https://gith
+ub.com/YottaMeta/RiseDock/releases" id="dl-cn
+-2" style="border-color:var(--dawn);color:var
+(--dawn-hot);" target="_blank" rel="noopener"
+>
+              国内下载地址 ② → Gi
+tHub Releases
             </a>
-          </div>
-          <p style="margin-top:16px;font-size:13px;color:var(--fog-dim);">
-            应用内「检查更新」仍走官方通道，与首装下载无关。
+          </di
+v>
+          <p style="margin-top:16px;font-s
+ize:13px;color:var(--fog-dim);">
+            
+应用内「检查更新」仍走官方通道
+，与首装下载无关。
           </p>
-          <p style="margin-top:18px;color:var(--fog-dim);font-size:13px;">
-            若 SmartScreen 提示无法识别：更多信息 → 仍要运行（未做商业代码签名时常见）
+  
+        <p style="margin-top:18px;color:var(-
+-fog-dim);font-size:13px;">
+            若 S
+martScreen 提示无法识别：更多信息 
+→ 仍要运行（未做商业代码签名�
+�常见）
           </p>
         </div>
-      </div>
+    
+  </div>
     </section>
 
     <section>
-      <div class="wrap">
-        <p class="sec-kicker">FAQ</p>
-        <h2 class="sec-title">下载前想清楚的几件事</h2>
-        <div class="faq" style="margin-top:28px;">
-          <details open>
-            <summary>和 Listary / PowerToys Run 有什么不同？</summary>
-            <p>它们擅长「搜一个就开」。启程典擅长「把同一场景里的多项一起开」——先收进场景（典 / Dock），再一键启程（启 / Rise）。专治开机手忙脚乱。</p>
-          </details>
+      
+<div class="wrap">
+        <p class="sec-kick
+er">FAQ</p>
+        <h2 class="sec-title">下
+载前想清楚的几件事</h2>
+        <div
+ class="faq" style="margin-top:28px;">
+      
+    <details open>
+            <summary>和 L
+istary / PowerToys Run 有什么不同？</su
+mmary>
+            <p>它们擅长「搜一�
+�就开」。启程典擅长「把同一场�
+�里的多项一起开」——先收进场�
+�（典 / Dock），再一键启程（启 / R
+ise）。专治开机手忙脚乱。</p>
+    
+      </details>
           <details>
-            <summary>快捷启动和系统组件是什么？算免费额度吗？</summary>
-            <p><strong>快捷启动</strong>：在设置里单独配名称、路径和全局热键，一键打开单个应用 / 文件 / 网址，不属于任何场景。<strong>系统组件</strong>：菜单里的独立面板，单击执行关机、锁屏、此电脑、控制面板等；不设热键。两者都不进场景，也不占用免费「3 场景 × 每场景 10 项」额度。</p>
-          </details>
+        
+    <summary>快捷启动和系统组件是�
+�么？算免费额度吗？</summary>
+      
+      <p><strong>快捷启动</strong>：在�
+��置里单独配名称、路径和全局热�
+��，一键打开单个应用 / 文件 / 网�
+��，不属于任何场景。<strong>系统�
+�件</strong>：菜单里的独立面板，�
+�击执行关机、锁屏、此电脑、控�
+�面板等；不设热键。两者都不进�
+�景，也不占用免费「3 场景 × 每�
+�景 10 项」额度。</p>
+          </detai
+ls>
           <details>
-            <summary>怎么买？多少钱？</summary>
-            <p>应用内复制机器码 → 加客服微信发「姓名 + 联系方式 + 机器码」。可先领 7 天全功能试用，也可以直接购买。价目：月卡 ¥9.9 · 季卡 ¥24.9 · 年卡 ¥79 · 永久 ¥128 起（详见 <a href="#pricing" style="color:var(--dawn-hot)">价格区</a>）。</p>
-          </details>
+            <summary>
+怎么买？多少钱？</summary>
+          
+  <p>应用内复制机器码 → 加客服�
+�信发「姓名 + 联系方式 + 机器码�
+�。可先领 7 天全功能试用，也可�
+�直接购买。价目：月卡 ¥9.9 · 季�
+�� ¥24.9 · 年卡 ¥79 · 永久 ¥128 起�
+��详见 <a href="#pricing" style="color:var(
+--dawn-hot)">价格区</a>）。</p>
+        
+  </details>
           <details>
-            <summary>场景配丢了怎么办？有没有备份？</summary>
-            <p>有。打开或关闭软件时会按设定频率<strong>自动备份</strong>（默认每周），可在设置里管理与恢复；也支持手动备份到指定位置，以及场景 JSON 导入导出。</p>
+            
+<summary>场景配丢了怎么办？有没有
+备份？</summary>
+            <p>有。打�
+��或关闭软件时会按设定频率<strong
+>自动备份</strong>（默认每周），�
+�在设置里管理与恢复；也支持手�
+�备份到指定位置，以及场景 JSON �
+�入导出。</p>
           </details>
+      
+    <details>
+            <summary>会不会�
+��我的数据传到云上？</summary>
+     
+       <p>场景与启动项保存在本机�
+�授权校验为本地逻辑；检查更新�
+�需要联网。</p>
+          </details>
+   
+       <details>
+            <summary>为什�
+��仓库里没有源代码？</summary>
+     
+       <p>本仓库只发布 Windows 安装�
+�与产品说明，不开放源码。请从�
+�网直链或 Releases 下载安装，不要 
+clone 期望得到工程。</p>
+          </d
+etails>
           <details>
-            <summary>会不会把我的数据传到云上？</summary>
-            <p>场景与启动项保存在本机。授权校验为本地逻辑；检查更新才需要联网。</p>
-          </details>
-          <details>
-            <summary>为什么仓库里没有源代码？</summary>
-            <p>本仓库只发布 Windows 安装包与产品说明，不开放源码。请从官网直链或 Releases 下载安装，不要 clone 期望得到工程。</p>
-          </details>
-          <details>
-            <summary>免费能用多久？过期会丢数据吗？</summary>
-            <p>未激活可持续用免费额度（3 场景 / 每场景 10 个启动项），也可以先领 7 天全功能试用（每台电脑一次）。试用或授权到期后保留最早 3 个场景（每个场景最早 10 项），其余冻结但不删除；购买后恢复。</p>
-          </details>
+            <summ
+ary>免费能用多久？过期会丢数据�
+�？</summary>
+            <p>未激活可持
+续用免费额度（3 场景 / 每场景 10 
+个启动项），也可以先领 7 天全功
+能试用（每台电脑一次）。试用或
+授权到期后保留最早 3 个场景（每
+个场景最早 10 项），其余冻结但�
+�删除；购买后恢复。</p>
+          </
+details>
         </div>
       </div>
-    </section>
+    </se
+ction>
   </main>
 
   <footer class="wrap">
-    <div>© 启程典 RiseDock · 你的桌面，从此只剩一个图标</div>
+   
+ <div>© 启程典 RiseDock · 你的桌面�
+�从此只剩一个图标</div>
     <div>
-      <a href="#download">下载</a>
+   
+   <a href="#download">下载</a>
       ·
-      <a href="https://github.com/YottaMeta/RiseDock/releases">Releases</a>
+  
+    <a href="https://github.com/YottaMeta/Ris
+eDock/releases">Releases</a>
       ·
-      <a href="https://github.com/YottaMeta/RiseDock">GitHub</a>
+      <
+a href="https://github.com/YottaMeta/RiseDock
+">GitHub</a>
     </div>
   </footer>
 </body>
-</html>
+<
+/html>
+
+
